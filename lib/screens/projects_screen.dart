@@ -38,13 +38,57 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     await _projectsFuture;
   }
 
+  Widget _buildStageImage(String url, String badgeText) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          url.trim().isNotEmpty
+              ? Image.network(
+                  url.trim(),
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                    color: const Color(0xFFF1F5F9),
+                    alignment: Alignment.center,
+                    child: const Icon(Icons.image_not_supported_outlined),
+                  ),
+                )
+              : Container(
+                  color: const Color(0xFFF1F5F9),
+                  alignment: Alignment.center,
+                  child: const Icon(Icons.photo_outlined),
+                ),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.72),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                badgeText,
+                style: const TextStyle(color: Colors.white, fontSize: 11),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
-        title: const Text('مشاريع المقاولات'),
+        title: const Text('مشاريع المقاولات - الإمارات'),
+        centerTitle: false,
         actions: [
           IconButton(
+            tooltip: 'تحديث',
             icon: const Icon(Icons.refresh),
             onPressed: _refreshProjects,
           ),
@@ -91,32 +135,82 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
           return RefreshIndicator(
             onRefresh: _refreshProjects,
             child: ListView.builder(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(14, 14, 14, 90),
               itemCount: projects.length,
               itemBuilder: (context, index) {
                 final project = projects[index];
                 return Card(
-                  margin: const EdgeInsets.only(bottom: 12),
+                  elevation: 0,
+                  margin: const EdgeInsets.only(bottom: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: const BorderSide(color: Color(0xFFE2E8F0)),
+                  ),
                   child: Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          project.title,
-                          style: Theme.of(context).textTheme.titleMedium,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                project.title,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Chip(
+                              label: Text(project.emirate),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 6),
-                        Text('${project.emirate} • ${project.specialty}'),
+                        Text(
+                          project.specialty,
+                          style: const TextStyle(color: Color(0xFF475569)),
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          height: 150,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _buildStageImage(
+                                  project.beforeImageUrl,
+                                  'قبل',
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _buildStageImage(
+                                  project.afterImageUrl,
+                                  'بعد',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                         if (project.description != null &&
-                            project.description!.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(project.description!),
+                            project.description!.trim().isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Text(project.description!.trim()),
                         ],
                         if (project.phone != null &&
-                            project.phone!.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text('التواصل: ${project.phone!}'),
+                            project.phone!.trim().isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              const Icon(Icons.phone_outlined, size: 18),
+                              const SizedBox(width: 6),
+                              Text(project.phone!.trim()),
+                            ],
+                          ),
                         ],
                       ],
                     ),
