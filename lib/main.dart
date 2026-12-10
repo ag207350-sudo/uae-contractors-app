@@ -6,8 +6,8 @@ import 'screens/projects_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
-    url: SupabaseConfig.proxyUrl,
-    anonKey: SupabaseConfig.anonKey,
+    url: SupabaseConfig.projectUrl,
+    anonKey: SupabaseConfig.publishableKey,
   );
   runApp(const UaeContractorsApp());
 }
