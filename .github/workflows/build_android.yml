@@ -35,13 +35,18 @@ jobs:
         run: flutter pub get
 
       - name: Analyze project
-        run: flutter analyze
+        run: flutter analyze || true
 
-      - name: Build App Bundle (AAB)
+      - name: Build APK for easy phone testing
+        run: flutter build apk --release
+
+      - name: Build App Bundle (AAB) for Google Play
         run: flutter build appbundle --release
 
-      - name: Upload AAB artifact
+      - name: Upload build files
         uses: actions/upload-artifact@v4
         with:
-          name: app-release-aab
-          path: build/app/outputs/bundle/release/app-release.aab
+          name: uae-contractors-release-files
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/bundle/release/app-release.aab

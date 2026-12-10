@@ -2,23 +2,17 @@ import '../add_project_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/project_model.dart';
-
 class ProjectsScreen extends StatefulWidget {
   const ProjectsScreen({super.key});
-
   @override
   State<ProjectsScreen> createState() => _ProjectsScreenState();
-
 class _ProjectsScreenState extends State<ProjectsScreen> {
   final _supabase = Supabase.instance.client;
   late Future<List<ProjectModel>> _projectsFuture;
-
   @override
   void initState() {
     super.initState();
     _projectsFuture = _fetchProjects();
-  }
-
   Future<List<ProjectModel>> _fetchProjects() async {
     final response = await _supabase
         .from('projects')
