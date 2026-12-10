@@ -1,3 +1,4 @@
+import '../add_project_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/project_model.dart';
@@ -7,7 +8,6 @@ class ProjectsScreen extends StatefulWidget {
 
   @override
   State<ProjectsScreen> createState() => _ProjectsScreenState();
-}
 
 class _ProjectsScreenState extends State<ProjectsScreen> {
   final _supabase = Supabase.instance.client;
@@ -51,7 +51,20 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             ),
           ],
         ),
-        body: FutureBuilder<List<ProjectModel>>(
+              floatingActionButton: FloatingActionButton.extended(
+        onPressed: () async {
+          final added = await Navigator.push<bool>(
+            context,
+            MaterialPageRoute(builder: (_) => const AddProjectScreen()),
+          );
+          if (added == true) {
+            await _refreshProjects();
+          }
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('إضافة مشروع'),
+      ),
+      body: FutureBuilder<List<ProjectModel>>(
           future: _projectsFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
